@@ -1,38 +1,48 @@
-print ("Bem-vindo à sua calculadora!")
-print ("Escolha a operação que deseja realizar:")
-print ("1 - Adição")    
-print ("2 - Subtração")
-print ("3 - Divisão")
-print ("4 - Multiplicação")
+print("Bem-vindo à sua calculadora!")
 
-operacao = input("Digite o número da operação desejada: ")
-num1= float(input("Digite o primeiro número: "))
-num2= float(input("Digite o segundo número: "))
+continuar = "1"
 
-if operacao == '1':
-    print("Resultado:", num1 + num2)
+while continuar == "1":
 
-elif operacao == '2':
-    print("Resultado:", num1 - num2)
+    print("\nEscolha a operação que deseja realizar:")
+    print("1 - Adição")
+    print("2 - Subtração")
+    print("3 - Divisão")
+    print("4 - Multiplicação")
 
-elif operacao == '3':
-    print("Resultado:", num1 / num2) 
-    if num2 == 0: 
-        print ("Erro: Não é possível realizar uma divisão pelo número zero. ")
+    operacao = input("Digite o número da operação desejada: ")
 
+    if operacao not in ['1', '2', '3', '4']:
+        print("Ops, algo deu errado! Operação inválida!")
 
-elif operacao == '4':
-    print("Resultado:", num1 * num2)
-
-else:
-    print("Ops, algo deu errado! Operação inválida!")
-
-    print ("Deseja realizar outra operação?")
-    print ("1 - Sim")
-    print ("2 - Não")
-    operacao_nova = input ("Digite o número da opção desejada: ")
-
-    if operacao_nova == '1':
-         print("Reiniciando a calculadora...")
     else:
-         print("Obrigado por usar a calculadora!")
+        num1 = float(input("Digite o primeiro número: "))
+        num2 = float(input("Digite o segundo número: "))
+
+        if operacao == '1':
+            print("Resultado:", num1 + num2)
+
+        elif operacao == '2':
+            print("Resultado:", num1 - num2)
+
+        elif operacao == '3':
+            if num2 == 0:
+                print("Erro: Não é possível realizar uma divisão pelo número zero.")
+            else:
+                print("Resultado:", num1 / num2)
+
+        elif operacao == '4':
+            print("Resultado:", num1 * num2)
+
+    print("\nDeseja realizar outra operação?")
+    print("1 - Sim")
+    print("2 - Não")
+    continuar = input("Digite o número da opção desejada: ")
+
+    if continuar == "1":
+        print("\nReiniciando a calculadora...")
+    elif continuar == "2":
+        print("Obrigado por usar a calculadora!")
+    else:
+        print("Opção inválida. Encerrando a calculadora.")
+        continuar = "2"
